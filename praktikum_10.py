@@ -60,4 +60,6 @@ if __name__ == "__main__":
     print("Urutan masukan  :", data)
     print("In-order        :", bst.inorder_traversal())
     print("search(40)      :", bst.search(40))
-    print("search(99)      :", bst.search(99))   
+    print("search(99)      :", bst.search(99)) 
+    
+      
