@@ -48,6 +48,39 @@ class BinarySearchTree:
             self._inorder_recursive(node.left, result)
             result.append(node.key)
             self._inorder_recursive(node.right, result)
+#code2
+    def find_min_node(self, node):
+        """Mencari simpul dengan nilai kunci terkecil pada suatu subtree."""
+        current = node
+        while current is not None and current.left is not None:
+            current = current.left
+        return current
+
+    def delete(self, key):
+        """Antarmuka publik untuk menghapus simpul berdasarkan kunci."""
+        self.root = self._delete_recursive(self.root, key)
+    
+    def _delete_recursive(self, node, key):
+        if node is None:
+            return None
+        # 1. Telusuri posisi simpul yang akan dihapus
+        if key < node.key:
+            node.left = self._delete_recursive(node.left, key)
+        elif key > node.key:
+            node.right = self._delete_recursive(node.right, key)
+        else:
+        # Simpul ditemukan! Tangani 3 kasus penghapusan:
+        # Kasus 1 (0 anak) & Kasus 2 (1 anak kanan)
+            if node.left is None:
+                return node.right
+        # Kasus 2 (1 anak kiri)
+            elif node.right is None:
+                return node.left
+        #Kasus 3 (2 anak): Cari In-Order Successor di subtree kanan
+            successor = self.find_min_node(node.right)
+            node.key = successor.key
+            node.right = self._delete_recursive(node.right, successor.key)
+            return node
 
 if __name__ == "__main__":
     print("=== TUGAS 1: insert, search, inorder ===")
@@ -61,5 +94,15 @@ if __name__ == "__main__":
     print("In-order        :", bst.inorder_traversal())
     print("search(40)      :", bst.search(40))
     print("search(99)      :", bst.search(99)) 
-    
-      
+
+    print("\n=== TUGAS 2: delete 3 kasus ===")
+
+    bst.delete(20)      # Kasus 1: leaf node (0 anak)
+    print("Hapus 20 (0 anak):", bst.inorder_traversal())
+
+    bst.delete(30)      # Kasus 2: 1 anak (anak 40)
+    print("Hapus 30 (1 anak):", bst.inorder_traversal())
+
+    bst.delete(50)      # Kasus 3: 2 anak (root utama)
+    print("Hapus 50 (2 anak):", bst.inorder_traversal())
+
