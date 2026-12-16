@@ -14,7 +14,7 @@ analisis 2
 Predecessor adalah nilai terbesar di subtree kiri. Nilai ini paling dekat di bawah simpul yang dihapus. Jika dipakai sebagai pengganti, semua nilai di kiri tetap lebih kecil atau sama dengannya, dan semua nilai di kanan tetap lebih besar. Hal yang sama berlaku untuk successor. Itu sebabnya memakai salah satu dari keduanya tidak merusak aturan BST.
 
 ### Tugas 2
-![Hasil Tugas 2](png/TUGAS_2png)
+![Hasil Tugas 2](png/TUGAS_2.png)
 
 analisi 3 
 
